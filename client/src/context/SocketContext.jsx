@@ -22,7 +22,7 @@ export const SocketProvider = ({ children }) => {
     }
 
     // Connect socket with authentication token
-    const newSocket = io({
+   const newSocket = io(import.meta.env.VITE_SOCKET_URL || '/', {
       auth: { token },
       transports: ['websocket', 'polling']
     });
